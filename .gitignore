@@ -1,5 +1,3 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
-
 # dependencies
 node_modules/
 
@@ -9,7 +7,9 @@ dist/
 web-build/
 expo-env.d.ts
 
-# Native
+# Native build folders
+/ios
+/android
 .kotlin/
 *.orig.*
 *.jks
@@ -17,25 +17,41 @@ expo-env.d.ts
 *.p12
 *.key
 *.mobileprovision
+*.pem
 
 # Metro
 .metro-health-check*
 
-# debug
+# Environment variables (contains Firebase keys!)
+.env
+.env.*
+.env*.local
+
+# Seed script with hardcoded credentials
+scripts/seed.mjs
+
+# Debug logs
 npm-debug.*
 yarn-debug.*
 yarn-error.*
 
 # macOS
 .DS_Store
-*.pem
+.AppleDouble
+.LSOverride
 
-# local env files
-.env*.local
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
 
-# typescript
+# TypeScript
 *.tsbuildinfo
 
-# generated native folders
-/ios
-/android
+# Testing
+coverage/
+
+# Package lock (optional - remove this line if you want to commit it)
+# package-lock.json
